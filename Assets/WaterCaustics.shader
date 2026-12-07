@@ -15,6 +15,7 @@ Shader "Custom/WaterCaustics"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma target 3.0
             #include "UnityCG.cginc"
 
             struct appdata
@@ -52,7 +53,8 @@ Shader "Custom/WaterCaustics"
                 
                 // Proyectar el rayo hacia abajo según la profundidad del agua
                 float t = _WaterDepth / max(0.001, -refracted.y);
-                return uv + refracted.xz * t/_PlaneSize; // _PlaneSize es la escala del plano de agua
+                float horizontalScale = max(0.001, _PlaneSize);
+                return uv + refracted.xz * t / horizontalScale;
             }
 
             fixed4 frag (v2f i) : SV_Target
@@ -79,7 +81,8 @@ Shader "Custom/WaterCaustics"
                 float caustic = clamp(oldArea / max(0.00001, newArea), 0.0, 3.0) * _CausticsIntensity;
 
                 // Suavizar los bordes del plano para evitar cortes bruscos
-                float2 edge = smoothstep(0.0, 0.05, i.uv) * (1-smoothstep(1.0, 0.95, i.uv));
+                float2 edge = smoothstep(0.0, 0.05, i.uv);
+                edge *= 1.0 - smoothstep(0.95, 1.0, i.uv);
                 caustic *= edge.x * edge.y;
 
                 return float4(caustic, caustic, caustic, 1.0);

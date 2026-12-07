@@ -20,6 +20,7 @@ public class WaterSimControl : MonoBehaviour
     public float dropStrength = 0.05f;
 
     private Material simMaterial;
+    private bool createdCausticsMaterial;
     [SerializeField]private RenderTexture rTA;
 
     private RenderTexture rTB;
@@ -36,7 +37,21 @@ public class WaterSimControl : MonoBehaviour
         if(directionalLight==null)directionalLight = RenderSettings.sun;
         waterRenderer = GetComponent<Renderer>();
         planeGen = GetComponent<PlaneGen>();
-        simMaterial = new Material(simShader);
+        simResolution = Mathf.Clamp(simResolution, 16, 512);
+
+        if (planeGen != null)
+        {
+            planeGen.SetResolution(simResolution);
+        }
+
+        if (simShader != null)
+        {
+            simMaterial = new Material(simShader);
+        }
+        else
+        {
+            Debug.LogError("WaterSimControl: simShader no esta asignado.");
+        }
 
         // Configurar Input System de forma segura
         if (inputActions != null)
@@ -55,22 +70,37 @@ public class WaterSimControl : MonoBehaviour
         rTA = CreateRenderTexture();
         rTB = CreateRenderTexture();
 
-        // CORRECCIÓN 1: Asignar la malla cuando el MeshCollider SÍ existe (!= null)
+        // Asignar siempre la malla generada al collider
         MeshCollider meshCollider = GetComponent<MeshCollider>();
         if (meshCollider == null)
         {
             meshCollider = gameObject.AddComponent<MeshCollider>();
         }
-        meshCollider.sharedMesh = GetComponent<MeshFilter>().mesh;
+        MeshFilter meshFilter = GetComponent<MeshFilter>();
+        if (meshFilter != null)
+        {
+            meshCollider.sharedMesh = meshFilter.sharedMesh;
+        }
 
         // Inicializar Cáusticas
         if (causticsShader != null)
         {
-            causticsMaterial = causticsMaterial ==null? new Material(causticsShader):causticsMaterial;
-            causticsRT = new RenderTexture(simResolution, simResolution, 0, RenderTextureFormat.RFloat);
+            if (causticsMaterial == null)
+            {
+                causticsMaterial = new Material(causticsShader);
+                createdCausticsMaterial = true;
+            }
+
+            RenderTextureFormat causticsFormat = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.RFloat)
+                ? RenderTextureFormat.RFloat
+                : RenderTextureFormat.ARGBFloat;
+            causticsRT = new RenderTexture(simResolution, simResolution, 0, causticsFormat);
             causticsRT.filterMode = FilterMode.Bilinear;
             causticsRT.wrapMode = TextureWrapMode.Clamp;
-            causticsRT.Create();
+            if (!causticsRT.Create())
+            {
+                Debug.LogError("WaterSimControl: no se pudo crear la RenderTexture de cáusticas.");
+            }
         }
     }
 
@@ -112,6 +142,11 @@ public class WaterSimControl : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (simMaterial == null)
+        {
+            return;
+        }
+
         StepSimulation();
         StepSimulation();
         UpdateNormals();
@@ -126,7 +161,7 @@ public class WaterSimControl : MonoBehaviour
         
         }
 
-        if (causticsMaterial != null && causticsRT != null)
+        if (causticsMaterial != null && causticsRT != null && causticsRT.IsCreated())
         {
 
             float planeSize = planeGen != null ? planeGen.size : 10f;
@@ -136,6 +171,7 @@ public class WaterSimControl : MonoBehaviour
             causticsMaterial.SetFloat("_PlaneSize", planeSize);
             causticsMaterial.SetFloat("_WaterDepth", waterDepth);
             causticsMaterial.SetFloat("_CausticsIntensity", causticsIntensity);
+            causticsMaterial.SetTexture("_MainTex", rTA);
             Graphics.Blit(rTA, causticsRT, causticsMaterial);
             Shader.SetGlobalTexture("_CausticsTex", causticsRT);
             Shader.SetGlobalVector("_WaterBounds", new Vector4(
@@ -151,6 +187,11 @@ public class WaterSimControl : MonoBehaviour
 
     void AddDrop(Vector2 uv, float radius, float strength)
     {
+        if (simMaterial == null)
+        {
+            return;
+        }
+
         // Asegúrate de que estos nombres coincidan con los de tu WaterSim.shader
         simMaterial.SetVector("_Center", new Vector4(uv.x, uv.y, 0, 0));
         simMaterial.SetFloat("_Radius", radius);
@@ -162,6 +203,11 @@ public class WaterSimControl : MonoBehaviour
 
     void StepSimulation()
     {
+        if (simMaterial == null)
+        {
+            return;
+        }
+
         //Graphics.Blit()=> Renderiza la textura de entrada (rTA) 
         // en la textura de salida (rTB) usando el material simMaterial 
         // y el pase 1 del shader.
@@ -171,6 +217,11 @@ public class WaterSimControl : MonoBehaviour
 
     void UpdateNormals()
     {
+        if (simMaterial == null)
+        {
+            return;
+        }
+
         // CORRECCIÓN 2: Pase 2 para las normales (tenías puesto el 1)
         Graphics.Blit(rTA, rTB, simMaterial, 2);
         SwapRenderTextures();
@@ -188,5 +239,7 @@ public class WaterSimControl : MonoBehaviour
         if (rTA != null) rTA.Release();
         if (rTB != null) rTB.Release();
         if (causticsRT != null) causticsRT.Release();
+        if (simMaterial != null) Destroy(simMaterial);
+        if (createdCausticsMaterial && causticsMaterial != null) Destroy(causticsMaterial);
     }
 }

@@ -1,10 +1,10 @@
 using UnityEngine;
 
-[RequireComponent(typeof(MeshFilter),typeof(MeshRenderer))]
+[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class PlaneGen : MonoBehaviour
 {
-    [SerializeField] byte resolution=128;
-    public float size=10f;
+    [SerializeField] private int resolution = 128;
+    public float size = 10f;
     public Material WaterMaterial;
 
 
@@ -12,6 +12,16 @@ public class PlaneGen : MonoBehaviour
     void Awake()
     {
         GeneratePlane();
+    }
+
+    public void SetResolution(int newResolution)
+    {
+        newResolution = Mathf.Clamp(newResolution, 16, 512);
+        if (resolution != newResolution)
+        {
+            resolution = newResolution;
+            GeneratePlane();
+        }
     }
 
     void GeneratePlane()

@@ -31,14 +31,15 @@ Shader "Custom/UnderwaterReceiver"
             o.Albedo = c.rgb;
 
             // Solo proyectar cáusticas si el píxel está DEBAJO de la altura del agua
-            //sif (IN.worldPos.y < _WaterBounds.w)
+            if (IN.worldPos.y < _WaterBounds.w)
             {
                 // Convertir posición 3D del mundo a coordenadas UV (0 a 1) del plano de agua
                 float halfSize = _WaterBounds.z * 0.5;
                 float2 waterUV = (IN.worldPos.xz - _WaterBounds.xy + halfSize) / _WaterBounds.z;
 
                 // Verificar que esté dentro de los límites del plano
-                //if (waterUV.x >= 0.0 && waterUV.x <= 1.0 && waterUV.y >= 0.0 && waterUV.y <= 1.0)
+                if (waterUV.x >= 0.0 && waterUV.x <= 1.0 &&
+                    waterUV.y >= 0.0 && waterUV.y <= 1.0)
                 {
                     float caustic = tex2D(_CausticsTex, waterUV).r;
                     
