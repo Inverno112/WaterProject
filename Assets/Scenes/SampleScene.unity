@@ -134,7 +134,7 @@ GameObject:
   - component: {fileID: 12502692}
   - component: {fileID: 12502694}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Generator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -154,14 +154,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaterSimControl
   ObjectCaustic: {fileID: 0}
   causticsShader: {fileID: 4800000, guid: 050febd3e9158c710a96af1f382d894f, type: 3}
+  underwaterShader: {fileID: 2100000, guid: 00bfa2eefafb7d424803a8f83420ccc7, type: 2}
   waterDepth: 3
-  causticsIntensity: 1.98
+  causticsIntensity: 2
   directionalLight: {fileID: 705507994}
   causticsMaterial: {fileID: 0}
   causticsRT: {fileID: 0}
   simShader: {fileID: 4800000, guid: 0fbb6598d9c8e993e94191a8c40e8ace, type: 3}
-  simResolution: 128
-  dropRadius: 0.1
+  simResolution: 256
+  dropRadius: 0.01
   dropStrength: 0.5
   rTA: {fileID: 0}
   inputActions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
@@ -177,8 +178,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1be3f757d6f858fc798006c5eacaa9b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneGen
-  resolution: 128
-  size: 10
+  resolution: 512
+  size: 12
   WaterMaterial: {fileID: 2100000, guid: 5f4c4389a09ad23c4b88ea7423ab4591, type: 2}
 --- !u!4 &12502691
 Transform:
@@ -380,8 +381,8 @@ Transform:
   m_GameObject: {fileID: 649067808}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.4580045, y: -0.2019, z: -0.59071183}
-  m_LocalScale: {x: 1.3757699, y: 5.5962, z: 6.9536567}
+  m_LocalPosition: {x: 5.5, y: -0.2019, z: 0}
+  m_LocalScale: {x: 1, y: 5.6, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -589,8 +590,8 @@ Transform:
   m_GameObject: {fileID: 782356738}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.027980328, y: -0.2019, z: 3.4530954}
-  m_LocalScale: {x: 5.5962, y: 5.5962, z: 1.133958}
+  m_LocalPosition: {x: 0.0000001937151, y: -0.2019, z: 5.5}
+  m_LocalScale: {x: 10, y: 5.5962, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -606,6 +607,7 @@ GameObject:
   - component: {fileID: 963194228}
   - component: {fileID: 963194227}
   - component: {fileID: 963194226}
+  - component: {fileID: 963194229}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -680,13 +682,26 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.062267922, y: 0, z: 0, w: 0.9980595}
-  m_LocalPosition: {x: 0, y: 5.03, z: -10}
+  m_LocalRotation: {x: 0.17364816, y: 0, z: 0, w: 0.9848078}
+  m_LocalPosition: {x: 0, y: 1.21, z: -10.19}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 7.14, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 20, y: 0, z: 0}
+--- !u!114 &963194229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963194225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0cd735b93b472f60b2dcd04a91f5f06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PostGodRays
+  shader: {fileID: 4800000, guid: 6b8c2f4d9a1e47b8a35d6c0f2e7a9143, type: 3}
 --- !u!1 &971566032
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,8 +808,8 @@ Transform:
   m_GameObject: {fileID: 971566032}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.5139651, y: -0.2019, z: -0.59071183}
-  m_LocalScale: {x: 1.3757699, y: 5.5962, z: 6.9536567}
+  m_LocalPosition: {x: -5.5, y: -0.20000005, z: 0}
+  m_LocalScale: {x: 1, y: 5.6, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -906,7 +921,7 @@ Transform:
   m_GameObject: {fileID: 1254578139}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.17392, y: -3, z: 0.93246}
+  m_LocalPosition: {x: 0, y: -3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

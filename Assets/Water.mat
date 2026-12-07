@@ -72,13 +72,13 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
-    - _HeightScale: 0.5
+    - _HeightScale: 2
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _RefractionStrength: 0.08
-    - _Shininess: 200
+    - _RefractionStrength: 0.5
+    - _Shininess: 500
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -86,8 +86,8 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _DeepColor: {r: 0.09999997, g: 0.45, b: 0.65, a: 1}
+    - _DeepColor: {r: 0.18325028, g: 0.41553926, b: 0.5471698, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShallowColor: {r: 0.7, g: 0.95, b: 1, a: 1}
+    - _ShallowColor: {r: 0.47080812, g: 0.8008789, b: 0.8679245, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
