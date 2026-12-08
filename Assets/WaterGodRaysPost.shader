@@ -1,9 +1,15 @@
 // Rayos de luz bajo el agua como POSTPROCESADO - Built-in Render Pipeline.
 // Lo usa WaterGodRaysPost.cs (en la camara). No hace falta crear un material.
 //
-// Pase 0: por cada pixel (a media resolucion) recorre la linea de vista dentro del agua
-//         y suma la luz que la cruza, leyendo TU _CausticsTex.
-// Pase 1: suaviza un poco el resultado y lo SUMA sobre la imagen de la camara.
+// Dos efectos, se elige en el script (campo Effect, o la tecla G en Play):
+//
+// VOLUMETRICO (pase 0): por cada pixel recorre la linea de vista dentro del agua
+//         y suma la luz que la cruza, leyendo TU _CausticsTex. Trabaja en 3D.
+// RADIAL CLASICO (pases 2 y 3): el efecto de GPU Gems 3 / visualcomputing.github.io.
+//         Se queda con lo brillante de la imagen (pase 2) y lo arrastra en linea recta
+//         hacia el sol en pantalla (pase 3). Trabaja solo en 2D, sobre la imagen.
+//
+// Pase 1 (los dos efectos): suaviza un poco los rayos y los SUMA sobre la imagen.
 Shader "Custom/WaterGodRaysPost"
 {
     Properties
@@ -50,6 +56,17 @@ Shader "Custom/WaterGodRaysPost"
 
         sampler2D _GodRayTex;
         float4 _GodRayTex_TexelSize;
+
+        // Radial clasico
+        #define MAX_RADIAL_SAMPLES 128
+        float4 _LightScreenPos;  // xy = el sol en pantalla (0..1), puede estar fuera de la pantalla
+        float  _LightDotView;    // dot(camara.forward, direccion al sol): 1 = mirando al sol
+        float  _RadialSamples;
+        float  _RadialDensity;
+        float  _RadialWeight;
+        float  _RadialDecay;
+        float  _RadialExposure;
+        float  _BrightThreshold;
 
         // Donde entra y sale una linea (ro + rd*t) de una caja alineada a los ejes.
         // Devuelve (tEntrada, tSalida). Si tSalida < tEntrada, no la toca.
@@ -193,6 +210,79 @@ Shader "Custom/WaterGodRaysPost"
                              + tex2D(_GodRayTex, uv + float2(-o.x, -o.y)).rgb) * 0.15;
 
                 return float4(scene.rgb + rays, scene.a);
+            }
+            ENDCG
+        }
+
+        // ---- Pase 2 (radial): quedarse solo con lo brillante ----------------------------
+        // Lo que sobrevive aqui es lo que "emite" rayos: el cielo, la superficie vista
+        // desde abajo, los reflejos. El ejemplo web usa la imagen entera (umbral 0).
+        Pass
+        {
+            CGPROGRAM
+            #pragma vertex vert_img
+            #pragma fragment fragBright
+
+            float4 fragBright(v2f_img i) : SV_Target
+            {
+                // Volteamos igual que el pase 1 para que esta textura quede orientada como
+                // la de profundidad y como la posicion del sol que calcula el script.
+                float2 uv = i.uv;
+                #if UNITY_UV_STARTS_AT_TOP
+                if (_MainTex_TexelSize.y < 0) uv.y = 1.0 - uv.y;
+                #endif
+
+                float3 c = tex2D(_MainTex, uv).rgb;
+                float lum = dot(c, float3(0.3, 0.59, 0.11));
+                float mask = (_BrightThreshold <= 0.0) ? 1.0 : saturate((lum - _BrightThreshold) * 4.0);
+                return float4(c * mask, 1.0);
+            }
+            ENDCG
+        }
+
+        // ---- Pase 3 (radial): arrastrar lo brillante hacia el sol -----------------------
+        // Para cada pixel caminamos EN PANTALLA desde el pixel hacia el sol y sumamos lo
+        // brillante que encontramos. Un pixel cuya linea hacia el sol pasa por algo
+        // brillante se ilumina: asi lo brillante se "estira" en rayos que salen del sol.
+        Pass
+        {
+            CGPROGRAM
+            #pragma vertex vert_img
+            #pragma fragment fragRadial
+            #pragma target 3.5
+
+            float4 fragRadial(v2f_img i) : SV_Target
+            {
+                // De espaldas al sol no hay rayos (el script ya lo filtra; esto es por seguridad).
+                if (_LightDotView <= 0.0) return 0;
+
+                int samples = clamp((int)_RadialSamples, 1, MAX_RADIAL_SAMPLES);
+
+                // Paso en pantalla: el tramo pixel -> sol, dividido en 'samples' pedazos.
+                // Density > 1 hace que la caminata se pase del sol (rayos mas largos).
+                float2 delta = (i.uv - _LightScreenPos.xy) * (_RadialDensity / samples);
+
+                // Mismo truco que en el volumetrico: cada pixel empieza un poco corrido
+                // para cambiar las bandas por ruido fino, que el pase 1 suaviza.
+                float2 uv = i.uv - delta * InterleavedGradientNoise(i.pos.xy);
+
+                float3 sum = 0;
+                float decay = 1.0;
+                [loop]
+                for (int s = 0; s < samples; s++)
+                {
+                    uv -= delta;
+                    sum += tex2Dlod(_MainTex, float4(uv, 0, 0)).rgb * (decay * _RadialWeight);
+                    decay *= _RadialDecay; // cada muestra mas lejana pesa un poco menos
+                }
+
+                // Exposure normalizada por el numero de muestras, como en el ejemplo, y mas
+                // fuerte cuanto mas de frente miras al sol.
+                sum *= (_RadialExposure / samples) * _LightDotView;
+
+                // El ejemplo suma solo el BRILLO (gris), no el color; luego le damos el color de los rayos.
+                float lum = dot(sum, float3(0.3, 0.59, 0.11));
+                return float4(lum * _RayColor.rgb, 1.0);
             }
             ENDCG
         }
