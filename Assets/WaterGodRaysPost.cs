@@ -78,7 +78,59 @@ public class WaterGodRaysPost : MonoBehaviour
             effect = (Effect)(((int)effect + 1) % 3);
             Debug.Log($"WaterGodRaysPost: efecto = {effect}");
         }
+
+        //camera movement W forward, A, D angle side side, S backward, Q up, E down
+        //if shift not pressed moves camera, else rotates light
+        if(Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed){
+            if (Keyboard.current.aKey.isPressed)
+            {
+                RenderSettings.sun.transform.Rotate(Vector3.up, -Time.deltaTime * 50f);
+            }
+            if (Keyboard.current.dKey.isPressed)
+            {
+                RenderSettings.sun.transform.Rotate(Vector3.up, Time.deltaTime * 50f);
+            }
+            if(Keyboard.current.qKey.isPressed)
+            {
+               RenderSettings.sun.transform.Rotate(Vector3.right, -Time.deltaTime * 50f);
+            }
+            if(Keyboard.current.eKey.isPressed)
+            {
+                RenderSettings.sun.transform.Rotate(Vector3.right, Time.deltaTime * 50f);
+            }
+        }
+        else//Else moves main light
+        {
+             if (Keyboard.current.wKey.isPressed)
+            {
+                transform.position += transform.forward * Time.deltaTime * 5f;
+            }
+            if (Keyboard.current.sKey.isPressed)
+            {
+                transform.position -= transform.forward * Time.deltaTime * 5f;
+            }
+            if (Keyboard.current.aKey.isPressed)
+            {
+                transform.Rotate(Vector3.up, -Time.deltaTime * 50f);
+            }
+            if (Keyboard.current.dKey.isPressed)
+            {
+                transform.Rotate(Vector3.up, Time.deltaTime * 50f);
+            }
+            //Q rotate up, E rotate down
+            if (Keyboard.current.qKey.isPressed)
+            {
+                transform.Rotate(Vector3.right, -Time.deltaTime * 50f);
+            }
+            if (Keyboard.current.eKey.isPressed)
+            {
+                transform.Rotate(Vector3.right, Time.deltaTime * 50f);  
+            }
+        }
+
     }
+
+
 
     void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
