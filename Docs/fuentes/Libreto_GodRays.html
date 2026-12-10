@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Libreto: presentación de rayos de luz subacuáticos</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10.3pt;
+    line-height: 1.5; color: #1a2533; margin: 0; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between;
+    text-align: center; page-break-after: always; padding: 10mm 0; }
+  .cover .uni { font-size: 15pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #12324a; }
+  .cover .title { font-size: 24pt; font-weight: 700; color: #12324a; line-height: 1.25; margin: 0 0 4mm; }
+  .cover .subtitle { font-size: 13pt; color: #3d5a73; }
+  .cover table { margin: 0 auto; border: none; width: auto; font-size: 11.5pt; }
+  .cover td { border: none; padding: 1.5mm 4mm; text-align: left; }
+  .cover td:first-child { font-weight: 700; color: #12324a; text-align: right; }
+  .cover .rule { width: 60%; height: 2px; background: #1f6f9e; margin: 6mm auto; }
+  h1 { font-size: 15pt; color: #12324a; margin: 8mm 0 3mm; page-break-after: avoid; border-bottom: 1.5px solid #1f6f9e; padding-bottom: 1.5mm; }
+  h2 { font-size: 12pt; color: #12324a; margin: 5mm 0 2mm; page-break-after: avoid; }
+  p { margin: 0 0 2.5mm; text-align: justify; }
+  ul, ol { margin: 0 0 2.5mm; padding-left: 6mm; }
+  li { margin: 0 0 1mm; }
+  code { font-family: Consolas, "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 8.8pt;
+    background: #eef3f7; padding: 0 1mm; border-radius: 2px; }
+  pre { font-family: Consolas, "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 8.4pt; line-height: 1.42;
+    background: #f4f7fa; border-left: 3px solid #1f6f9e; padding: 2.5mm 4mm; margin: 2mm 0 3mm;
+    white-space: pre-wrap; page-break-inside: avoid; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 9pt; }
+  th, td { border-bottom: 1px solid #c9d6e0; padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #e6eef4; color: #12324a; }
+  tr { page-break-inside: avoid; }
+  td code { font-size: 8.3pt; white-space: nowrap; }
+  td.wrap code { white-space: normal; }
+  .slide { border: 1px solid #c9d6e0; border-radius: 2mm; margin: 0 0 4mm; page-break-inside: avoid; }
+  .slide .head { background: #12324a; color: #fff; padding: 1.8mm 4mm; display: flex; justify-content: space-between; border-radius: 2mm 2mm 0 0; }
+  .slide .head b { font-size: 10.5pt; }
+  .slide .head span { font-size: 9pt; color: #bcd3e3; }
+  .slide .body { padding: 3mm 4mm 1mm; }
+  .say { background: #f4f7fa; border-left: 3px solid #d08a00; padding: 2.5mm 4mm; margin: 0 0 2.5mm; font-size: 10.3pt; }
+  .say p:last-child { margin-bottom: 0; }
+  .label { font-size: 8.5pt; font-weight: 700; color: #a86c00; text-transform: uppercase; letter-spacing: .05em; margin: 1.5mm 0 1mm; }
+  .label.blue { color: #1f6f9e; }
+  .label.red { color: #b03a2e; }
+  .small { font-size: 9.3pt; }
+  .note { background: #f4f7fa; border-left: 3px solid #1f6f9e; padding: 2.5mm 4mm; margin: 2mm 0 4mm; page-break-inside: avoid; }
+  .eq { text-align: center; font-size: 11pt; margin: 2.5mm 0 3mm; font-family: "Cambria Math", Cambria, "Noto Serif", Georgia, serif; }
+  .break { page-break-before: always; }
+  .toc { list-style: none; padding: 0; }
+  .toc li { margin: 1mm 0; }
+  .qa dt { font-weight: 700; color: #12324a; margin-top: 2.5mm; page-break-after: avoid; }
+  .qa dd { margin: 1mm 0 0 5mm; text-align: justify; }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ PORTADA -->
+<section class="cover">
+  <div>
+    <div class="uni">Universidad Nacional de Colombia</div>
+    <div class="subtitle">Computación Visual</div>
+  </div>
+  <div>
+    <div class="title">Libreto de exposición<br>Rayos de luz subacuáticos</div>
+    <div class="subtitle">Guion por diapositiva, diccionario de variables<br>y diccionario de operaciones</div>
+    <div class="rule"></div>
+  </div>
+  <table>
+    <tr><td>Curso</td><td>Computación Visual</td></tr>
+    <tr><td>Profesor</td><td>Jean Pierre Charalambos Hernández</td></tr>
+    <tr><td>Estudiante</td><td>Adrian Alberto Diosa Benavides</td></tr>
+    <tr><td>Fecha</td><td>Diciembre de 2026</td></tr>
+  </table>
+</section>
+
+<!-- ================================================================ USO -->
+<h1 style="margin-top:0">Uso del libreto</h1>
+<p>Este documento acompaña a <code>Presentacion_GodRays.html</code> (28 diapositivas). Para cada diapositiva se indica el tiempo sugerido, el texto que se puede decir en voz alta (recuadro con borde naranja), los elementos que conviene señalar en pantalla y, cuando aplica, preguntas probables con su respuesta. La duración total estimada es de <b>24 a 28 minutos</b>.</p>
+<p>Los anexos permiten explicar el código a fondo:</p>
+<ul class="toc">
+  <li><b>Anexo A.</b> Diccionario de variables: campos del componente C#, variables uniformes del shader, variables locales y variables integradas de Unity.</li>
+  <li><b>Anexo B.</b> Diccionario de operaciones: funciones de HLSL, de Unity y del propio proyecto.</li>
+  <li><b>Anexo C.</b> Recorrido numérico completo de un píxel en ambas versiones.</li>
+  <li><b>Anexo D.</b> Preguntas frecuentes y respuestas.</li>
+</ul>
+<div class="note"><b>Convenciones de lectura del código.</b> Las variables que empiezan con guion bajo (<code>_Density</code>) son <i>uniformes</i>: el script C# las envía al shader y son iguales para todos los píxeles de un pase. <code>i.uv</code> e <code>i.pos</code> son datos de entrada del píxel actual. Los sufijos <code>.x</code>, <code>.xy</code>, <code>.rgb</code>, etc., seleccionan componentes de un vector (<i>swizzle</i>). Las operaciones aritméticas entre vectores (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) se aplican componente por componente.</div>
+
+<!-- ================================================================ GUION -->
+<h1>Guion por diapositiva</h1>
+
+<div class="slide"><div class="head"><b>1 · Portada</b><span>0:30</span></div><div class="body">
+<div class="say"><p>Buenos días. Esta presentación trata sobre los rayos de luz que se observan bajo el agua, conocidos como <i>god rays</i>. Se implementaron dos técnicas en Unity 6 con el pipeline de renderizado integrado: una versión volumétrica, que simula el fenómeno en tres dimensiones, y una versión radial clásica, que trabaja sobre la imagen. Ambas funcionan como posprocesado de la cámara y pueden alternarse durante la ejecución.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>2 · Contenido</b><span>0:30</span></div><div class="body">
+<div class="say"><p>Primero se describe el fenómeno físico. Después se presenta la versión volumétrica: cómo convertir un píxel en una línea del mundo, cómo recortarla al agua y qué ecuaciones se aplican a lo largo de ella. Luego se explica la versión radial, se comparan ambas y se cierra con limitaciones y conclusiones.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>3 · ¿Qué es un rayo de luz?</b><span>1:00</span></div><div class="body">
+<div class="say"><p>El agua no es perfectamente transparente: contiene partículas. Cuando la luz del sol las alcanza, una parte se desvía en todas las direcciones y algo de esa luz llega a la cámara. Por eso la luz se ve en el propio medio y no solo en el fondo.</p>
+<p>Las ondas de la superficie actúan como lentes: concentran la luz en algunas columnas y la dispersan en otras. Son las mismas columnas que, al llegar al fondo, forman las cáusticas. Lo que se percibe como rayo es el contraste entre una columna iluminada y las columnas más oscuras que la rodean. Si toda el agua recibiera la misma luz, solo se vería una neblina uniforme.</p></div>
+<div class="label blue">Señalar</div><p class="small">Las tres columnas del dibujo y las manchas de cáustica donde terminan.</p>
+</div></div>
+
+<div class="slide"><div class="head"><b>4 · Dos enfoques en un mismo componente</b><span>1:00</span></div><div class="body">
+<div class="say"><p>La versión volumétrica trabaja en el mundo tridimensional: para cada píxel recorre la línea de vista dentro del agua y suma la luz que la atraviesa. Usa la textura de cáusticas del proyecto, por lo que los rayos terminan sobre las manchas del fondo y aparecen aunque el sol no esté en pantalla.</p>
+<p>La versión radial es la técnica de <i>GPU Gems 3</i>, la misma del sitio Posteffects. No usa información del agua: toma lo brillante de la imagen y lo estira hacia el sol.</p>
+<p>Ambas están en el componente <code>WaterGodRaysPost</code>. El campo <code>Effect</code> elige la técnica y la tecla G cambia entre ellas en ejecución, con el <i>Input System</i>: <code>wasPressedThisFrame</code> es verdadero solo en el fotograma en que se presiona la tecla, así que mantenerla presionada no cambia de efecto en cada fotograma.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>5 · Parte 1: versión volumétrica</b><span>0:10</span></div><div class="body">
+<div class="say"><p>Se empieza por la versión volumétrica. Usa el pase 0, que calcula los rayos, y el pase 1, que los suaviza y los suma a la imagen.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>6 · Un error frecuente</b><span>1:00</span></div><div class="body">
+<div class="say"><p>La primera idea que suele aparecer es leer la cáustica en el punto del fondo que ve el píxel, el punto F, y multiplicarla por la distancia hasta la cámara. Ese planteamiento produce iluminación, pero no rayos.</p>
+<p>La razón es que el resultado depende de un solo punto, el final de la línea. Lo que se obtiene es la misma imagen del fondo, un poco más clara donde la distancia es mayor. Para que aparezca una columna, el valor tiene que cambiar a lo largo de la línea de vista, no solo en su extremo.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>7 · Idea central</b><span>1:30</span></div><div class="body">
+<div class="say"><p>La solución es recorrer la línea de vista en pasos: p1, p2, p3. En cada punto se pregunta cuánta luz del sol pasa por ahí. La luz que pasa por p1 viene del sol y termina en el fondo en el punto A; la de p2 termina en B; la de p3, en C. Entonces se lee la cáustica en A para p1, en B para p2, en C para p3, y se suman todos los valores.</p>
+<p>Si A es una mancha brillante, toda la columna que está encima de A está iluminada. Cualquier línea de vista que cruce esa columna suma luz. Vista desde la cámara, esa columna brillante es el rayo. El punto F, que es lo que ve el píxel, no aparece en la suma: eso es el fondo, no el agua.</p></div>
+<div class="label blue">Señalar</div><p class="small">Que A, B y C son distintos entre sí y distintos de F. La franja clara sobre A.</p>
+</div></div>
+
+<div class="slide"><div class="head"><b>8 · Espacios de coordenadas</b><span>1:30</span></div><div class="body">
+<div class="say"><p>Para recorrer la línea de vista hay que saber cuál es, y para eso hay que deshacer lo que hace la cámara. Un punto pasa por varios espacios. La matriz de modelo lleva el objeto al mundo. La matriz de vista reorganiza el mundo para que la cámara quede en el origen: cada punto se expresa como cuánto está a la derecha, arriba y adelante de la cámara. La inversa de la vista es simplemente el <i>transform</i> de la cámara: su posición y sus tres ejes.</p>
+<p>La proyección en perspectiva divide por la profundidad. Por eso lo lejano se ve pequeño. El resultado son coordenadas normalizadas, entre menos uno y uno, con el cero en el centro de la pantalla.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>9 · Un píxel corresponde a una línea</b><span>2:00</span></div><div class="body">
+<div class="say"><p>Al dividir por la profundidad se pierde esa información: todos los puntos de una recta que sale de la cámara caen en el mismo píxel. Por eso un píxel no corresponde a un punto sino a una línea.</p>
+<p>Para recuperarla se despeja la fórmula de proyección fijando la profundidad en uno. Desde C# se envían los ejes de la cámara ya multiplicados por la tangente de la mitad del campo de visión. En el shader, <code>i.uv</code>, que va de cero a uno, se pasa a <code>ndc</code>, que va de menos uno a uno. Con eso, <code>ray</code> es el eje frontal más <code>ndc.x</code> veces el eje derecho más <code>ndc.y</code> veces el eje superior. Ese vector es el punto que ve el píxel a un metro de profundidad, medido desde la cámara. La línea completa es la posición de la cámara más <code>ray</code> por una distancia.</p>
+<p>Esto es lo mismo que multiplicar por la inversa de la matriz de vista y proyección, pero escrito paso a paso.</p></div>
+<div class="label red">Si preguntan</div><p class="small">¿Por qué la tangente? Porque a profundidad 1 el borde de la pantalla está a tan(fov/2) del centro: es el cateto opuesto de un triángulo con cateto adyacente 1 (Anexo B, <code>Mathf.Tan</code>).</p>
+</div></div>
+
+<div class="slide"><div class="head"><b>10 · Textura de profundidad</b><span>1:30</span></div><div class="body">
+<div class="say"><p>Ahora hay que saber dónde termina la línea. La GPU guarda en la textura de profundidad qué tan lejos está lo que ve cada píxel. <code>SAMPLE_DEPTH_TEXTURE</code> lee ese valor, que está entre cero y uno y no es lineal; <code>LinearEyeDepth</code> lo convierte a metros con los planos cercano y lejano de la cámara.</p>
+<p>Ese valor es la distancia medida hacia adelante, no a lo largo del rayo. Como <code>ray</code> tiene profundidad uno, multiplicar por su longitud da la distancia real. En el centro de la pantalla la longitud es uno; en las esquinas es mayor. En el pipeline integrado esta textura solo existe si se pide, por eso el script activa <code>depthTextureMode</code>.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>11 · Tramo dentro del agua</b><span>1:30</span></div><div class="body">
+<div class="say"><p>El agua se modela como una caja: la superficie es el plano generado por <code>PlaneGen</code> y el fondo está <code>waterDepth</code> metros más abajo. <code>IntersectBox</code> calcula dónde entra y dónde sale la línea de esa caja.</p>
+<p>Se toma <code>max(hit.x, 0)</code> porque, si la cámara está dentro del agua, la entrada queda detrás de ella y la integración debe empezar en la cámara. Se toma el mínimo entre la salida y la distancia de la escena para detenerse en el fondo o en cualquier objeto. Si el tramo resulta vacío, el píxel no mira a través de agua y termina de inmediato, lo que ahorra trabajo en buena parte de la pantalla.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>12 · Refracción de la luz solar</b><span>1:00</span></div><div class="body">
+<div class="say"><p>La luz del sol se dobla al entrar al agua, según la ley de Snell, porque pasa de un índice de 1 a uno de 1.333. La función <code>refract</code> recibe la dirección en que viaja la luz, que es menos la dirección hacia el sol, la normal de la superficie, que es hacia arriba, y la razón entre los índices. Devuelve la dirección dentro del agua.</p>
+<p><code>sunDown</code> es cuánto baja la luz por cada metro que avanza. Se usa para convertir profundidades en distancias recorridas. Por ejemplo, con el sol a 30 grados sobre el horizonte, dentro del agua la luz forma 40.5 grados con la vertical. Por eso los rayos bajo el agua se ven más verticales.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>13 · El bucle de integración</b><span>2:30</span></div><div class="body">
+<div class="say"><p>Este es el núcleo de la técnica. En cada paso, <code>t</code> es la distancia desde la cámara y <code>p</code> el punto correspondiente de la línea.</p>
+<p>Primero se sigue la luz desde <code>p</code> hacia abajo hasta el fondo: se avanza en la dirección <code>sunInWater</code> lo necesario para bajar desde la altura de <code>p</code> hasta el fondo. En ese punto, <code>floorHit</code>, se lee la cáustica. Es exactamente la misma lectura que hace el material del fondo, por eso cada rayo termina sobre su mancha.</p>
+<p>Después se calcula cuánta luz sobrevive. <code>lightPath</code> es lo que recorrió la luz desde la superficie hasta <code>p</code>, en diagonal. <code>viewPath</code> es lo que recorre desde <code>p</code> hasta la cámara. La transmitancia aplica la absorción a la suma de ambos. El producto se acumula en <code>sum</code>.</p>
+<p>Al final, multiplicar la suma por el largo del paso aproxima una integral, y se aplican la densidad, la fase y el color del sol.</p></div>
+<div class="label blue">Señalar</div><p class="small">Las dos partes comentadas a) y b). Mencionar <code>tex2Dlod</code>: dentro de un bucle dinámico no hay derivadas fiables para elegir el <i>mipmap</i>. El Anexo C recorre este bucle con números.</p>
+</div></div>
+
+<div class="slide"><div class="head"><b>14 · Ley de Beer-Lambert</b><span>1:00</span></div><div class="body">
+<div class="say"><p>En un medio uniforme, cada metro deja pasar el mismo porcentaje de luz. Eso produce una exponencial: la luz restante es e elevado a menos el coeficiente por la distancia. El agua absorbe mucho más el rojo que el verde y el azul. Con los valores usados, después de cinco metros queda el 11 % del rojo, el 70 % del verde y el 82 % del azul. Por eso los rayos lejanos o profundos toman color azul verdoso sin necesidad de pintarlos de ese color.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>15 · Henyey-Greenstein</b><span>1:30</span></div><div class="body">
+<div class="say"><p>La función de fase indica qué fracción de la luz se desvía hacia la cámara según el ángulo. Las partículas del agua desvían la luz preferentemente hacia adelante. Henyey-Greenstein modela esto con un solo parámetro, <code>g</code>. Con <code>g</code> igual a cero, la luz se reparte igual en todas direcciones. Con 0.6, el valor usado, mirando hacia el sol se obtiene 0.8 y de espaldas 0.012: unas 64 veces menos. El factor cuatro pi hace que la suma sobre todas las direcciones sea uno, de modo que la función reparte la luz sin crearla.</p>
+<p>Como el ángulo entre la luz y la línea de vista es el mismo en todo el píxel, se calcula una sola vez fuera del bucle.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>16 · Desplazamiento aleatorio de muestras</b><span>1:30</span></div><div class="body">
+<div class="say"><p>El bucle no recorre la línea de forma continua; lee puntos sueltos. Si todos los píxeles leen a las mismas distancias, una columna angosta puede caer entre dos muestras en un píxel y no en el de al lado. Como el error es igual en todos, forma un patrón: bandas parecidas a curvas de nivel.</p>
+<p>Para evitarlo, cada píxel desplaza todas sus muestras una fracción distinta de un paso. El error sigue existiendo, pero deja de tener patrón y se ve como un grano fino. El ruido usado es determinista: el mismo píxel siempre recibe el mismo valor, así que la imagen no parpadea. Además está bien repartido entre vecinos, lo que permite borrarlo con un filtro pequeño.</p></div>
+<div class="label red">Si preguntan</div><p class="small">¿Por qué no <code>random</code>? Un ruido blanco puede formar grumos que un filtro de 3×3 no elimina, y en GPU no hay un generador de números aleatorios de uso directo.</p>
+</div></div>
+
+<div class="slide"><div class="head"><b>17 · Resolución reducida y composición</b><span>1:00</span></div><div class="body">
+<div class="say"><p>El pase 0 se calcula a la mitad de la resolución en cada eje, lo que cuesta una cuarta parte. El pase 1 suaviza el resultado con cinco lecturas: 40 % en el centro y 15 % en cada diagonal. Los pesos suman uno, así que no cambia el brillo total. Como la textura usa filtrado bilineal, cada lectura diagonal promedia cuatro texels, y las cinco juntas cubren un vecindario de tres por tres. Al final los rayos se suman a la imagen porque son luz adicional.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>18 · Parte 2: versión radial clásica</b><span>0:10</span></div><div class="body">
+<div class="say"><p>La segunda técnica es la versión radial. Usa el pase 2 para quedarse con lo brillante, el pase 3 para el muestreo radial y el mismo pase 1 para la composición.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>19 · Principio radial</b><span>1:00</span></div><div class="body">
+<div class="say"><p>Todo el cálculo ocurre sobre la imagen ya renderizada. Cada píxel camina en pantalla, en línea recta, hacia la posición del sol, y suma lo brillante que encuentra en el camino. Si su camino cruza algo brillante, el píxel se ilumina. El resultado es que lo brillante se estira en rayos que salen del sol. Si un objeto oscuro tapa el cielo, interrumpe esa suma y aparece una sombra radial. La idea es la misma de la versión volumétrica, sumar a lo largo de una línea, pero la línea está en la imagen y no en el mundo.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>20 · Extracción de brillo</b><span>1:00</span></div><div class="body">
+<div class="say"><p>El pase 2 calcula la luminancia de cada píxel con los pesos 0.3, 0.59 y 0.11, que reflejan que el ojo es más sensible al verde. Solo se conserva lo que supera un umbral: el cielo, la superficie vista desde abajo o los reflejos. Lo demás se vuelve negro. El factor cuatro hace que la transición sea gradual. Con el umbral en cero se usa la imagen entera, como en la referencia.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>21 · Posición del sol en pantalla</b><span>1:30</span></div><div class="body">
+<div class="say"><p>Una luz direccional no tiene posición, solo dirección. Por eso se toma un punto muy lejano en esa dirección y se proyecta con <code>WorldToViewportPoint</code>, que aplica las matrices de vista y proyección y devuelve coordenadas entre cero y uno, igual que <code>i.uv</code>. El resultado puede caer fuera de la pantalla y el cálculo sigue funcionando.</p>
+<p><code>lightDotView</code> es el producto punto entre el eje frontal de la cámara y la dirección al sol. Vale uno mirando de frente al sol y se usa para debilitar el efecto al girar. Si es negativo, el sol está detrás y no se dibuja nada.</p>
+<p>Bajo el agua hay un detalle adicional: por la refracción, el sol se ve más alto de lo que está. Todo el cielo queda comprimido en un cono de 48.6 grados, la llamada ventana de Snell. Si la cámara está sumergida, se usa esa dirección aparente.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>22 · Muestreo radial</b><span>1:30</span></div><div class="body">
+<div class="say"><p><code>delta</code> divide el segmento entre el píxel y el sol en tantos pedazos como muestras. Restarlo a <code>uv</code> acerca un paso hacia el sol. Con densidad mayor que uno, la caminata se pasa del sol y los rayos se alargan.</p>
+<p>En cada paso se lee la textura de brillo, se multiplica por el peso y por el decaimiento, y el decaimiento se reduce para que las muestras lejanas pesen menos. La suma se divide por el número de muestras, para que cambiar ese número no cambie el brillo, y se multiplica por <code>lightDotView</code>. Finalmente se toma la luminancia y se le da el color de los rayos.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>23 · Parámetros y diferencias con la referencia</b><span>1:00</span></div><div class="body">
+<div class="say"><p>Los parámetros son los mismos de la referencia. Las diferencias son cuatro. Se usan 64 muestras con desplazamiento y filtrado en lugar de 255. El decaimiento por defecto es 0.97 para que los rayos se apaguen hacia la punta. Se añadió un umbral de brillo. Y se corrigieron los pesos de la luminancia, porque el código de la referencia intercambia el rojo y el verde. Con umbral cero, decaimiento uno y 128 muestras se reproduce el aspecto de la referencia.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>24 · Comparación</b><span>1:00</span></div><div class="body">
+<div class="say"><p>La versión volumétrica respeta la profundidad, funciona con el sol fuera de la pantalla y sus rayos terminan sobre las cáusticas, pero no genera sombras de objetos. La radial es más barata y sí genera sombras, pero no sabe nada de profundidad y no funciona con el sol detrás de la cámara. La volumétrica conviene para escenas bajo el agua; la radial, para vistas hacia el sol.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>25 · Ejecución por fotograma</b><span>0:45</span></div><div class="body">
+<div class="say"><p>En cada fotograma, <code>OnRenderImage</code> recibe la imagen de la cámara. Según el efecto elegido se ejecuta la rama superior o la inferior, que escribe los rayos en una textura temporal a media resolución. El pase 1 recibe la imagen original y esa textura, y produce la imagen final. Las texturas temporales se piden y se liberan en cada fotograma.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>26 · Limitaciones</b><span>1:00</span></div><div class="body">
+<div class="say"><p>En la versión volumétrica, la principal limitación es que no consulta el mapa de sombras, por lo que un objeto flotante no proyecta una columna oscura. En el pipeline integrado ese mapa se puede capturar con un <code>CommandBuffer</code> en la luz. Además se supone una superficie plana; las ondas solo intervienen a través de las cáusticas. En la radial, un objeto brillante cercano emite rayos igual que el cielo, y no hay rayos con el sol detrás.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>27 · Conclusiones</b><span>1:00</span></div><div class="body">
+<div class="say"><p>La idea que une ambas técnicas es que un rayo aparece cuando se suma luz a lo largo de una línea y esa luz cambia de un punto a otro. En la versión volumétrica la línea está en el mundo; en la radial, en la imagen. La volumétrica es más fiel a la física: refracción, absorción por color y dispersión hacia adelante. Con desplazamiento de muestras, media resolución y un filtro pequeño, su costo se mantiene bajo. La radial es más barata y vistosa. Tener ambas en el mismo componente permite elegir según la escena.</p></div>
+</div></div>
+
+<div class="slide"><div class="head"><b>28 · Referencias</b><span>0:20</span></div><div class="body">
+<div class="say"><p>Estas son las fuentes principales: el capítulo de Mitchell en <i>GPU Gems 3</i>, la página de Posteffects, el artículo original de Henyey y Greenstein, el ruido de Jimenez y el libro <i>Physically Based Rendering</i>. Muchas gracias; quedo atento a las preguntas.</p></div>
+</div></div>
+
+<!-- ================================================================ ANEXO A -->
+<h1 class="break">Anexo A. Diccionario de variables</h1>
+
+<h2>A.1 Campos del componente <code>WaterGodRaysPost</code> (C#)</h2>
+<table>
+  <tr><th>Variable</th><th>Tipo</th><th>Valor por defecto</th><th>Significado</th></tr>
+  <tr><td><code>shader</code></td><td>Shader</td><td>—</td><td>Debe ser <code>Custom/WaterGodRaysPost</code>. El script crea con él un material en tiempo de ejecución.</td></tr>
+  <tr><td><code>water</code></td><td>WaterSimControl</td><td>—</td><td>Objeto de agua. De él se toman <code>waterDepth</code>, el tamaño de <code>PlaneGen</code>, su posición y la luz direccional.</td></tr>
+  <tr><td><code>effect</code></td><td>enum</td><td>Volumetrico</td><td>Técnica activa: <code>Ninguno</code>, <code>Volumetrico</code> o <code>RadialClasico</code>.</td></tr>
+  <tr><td><code>toggleKey</code></td><td>Key</td><td>G</td><td>Tecla del <i>Input System</i> que pasa al siguiente efecto. <code>None</code> la desactiva.</td></tr>
+  <tr><td><code>rayColor</code></td><td>Color (HDR)</td><td>(1, 0.97, 0.85)</td><td>Tinte de los rayos en ambas técnicas.</td></tr>
+  <tr><td><code>halfResolution</code></td><td>bool</td><td>true</td><td>Calcula los rayos a la mitad de la resolución en cada eje.</td></tr>
+  <tr><td><code>density</code></td><td>float [0, 2]</td><td>0.3</td><td>Densidad de dispersión <i>ρ</i> del volumétrico: brillo global de los rayos.</td></tr>
+  <tr><td><code>steps</code></td><td>int [8, 64]</td><td>32</td><td>Número de muestras a lo largo de la línea de vista.</td></tr>
+  <tr><td><code>extinction</code></td><td>Vector3</td><td>(0.45, 0.07, 0.04)</td><td>Coeficiente de absorción <i>σ</i> por metro para R, G y B.</td></tr>
+  <tr><td><code>anisotropy</code></td><td>float [0, 0.95]</td><td>0.6</td><td>Parámetro <i>g</i> de Henyey-Greenstein.</td></tr>
+  <tr><td><code>radialSamples</code></td><td>int [16, 128]</td><td>64</td><td>Muestras por píxel hacia el sol.</td></tr>
+  <tr><td><code>radialDensity</code></td><td>float [0, 2]</td><td>1.25</td><td>Longitud del recorrido relativa a la distancia píxel–sol.</td></tr>
+  <tr><td><code>radialWeight</code></td><td>float [0, 20]</td><td>6</td><td>Peso de cada muestra.</td></tr>
+  <tr><td><code>radialDecay</code></td><td>float [0.9, 1]</td><td>0.97</td><td>Factor que multiplica el peso en cada paso.</td></tr>
+  <tr><td><code>radialExposure</code></td><td>float [0, 2]</td><td>0.5</td><td>Brillo final del efecto radial.</td></tr>
+  <tr><td><code>brightThreshold</code></td><td>float [0, 2]</td><td>0.6</td><td>Luminancia mínima para emitir rayos. 0 usa la imagen completa.</td></tr>
+  <tr><td><code>refractSunUnderwater</code></td><td>bool</td><td>true</td><td>Bajo el agua usa la dirección aparente del sol (ventana de Snell).</td></tr>
+</table>
+
+<h2>A.2 Constantes y variables internas del script</h2>
+<table>
+  <tr><th>Variable</th><th>Significado</th></tr>
+  <tr><td><code>PassVolumetric</code> = 0, <code>PassComposite</code> = 1, <code>PassBright</code> = 2, <code>PassRadial</code> = 3</td><td class="wrap">Índices de los pases del shader, en el orden en que aparecen en el archivo.</td></tr>
+  <tr><td><code>IorWater</code> = 1.333</td><td>Índice de refracción del agua.</td></tr>
+  <tr><td><code>cam</code></td><td>Cámara a la que está agregado el componente.</td></tr>
+  <tr><td><code>material</code></td><td>Material creado con el shader; contiene todas las uniformes.</td></tr>
+  <tr><td><code>tanY</code>, <code>tanX</code></td><td>tan(fov<sub>y</sub>/2) y tan(fov<sub>y</sub>/2)·aspecto: medio ancho y medio alto de la pantalla a profundidad 1.</td></tr>
+  <tr><td><code>sun</code>, <code>toSun</code></td><td>Luz direccional y dirección hacia el sol (<code>-sun.transform.forward</code>).</td></tr>
+  <tr><td><code>sunColor</code></td><td>Color por intensidad; convertido a espacio lineal si el proyecto lo usa.</td></tr>
+  <tr><td><code>boxMin</code>, <code>boxMax</code></td><td>Esquinas inferior y superior de la caja de agua.</td></tr>
+  <tr><td><code>rays</code>, <code>bright</code></td><td>Texturas temporales: resultado de los rayos y zonas brillantes.</td></tr>
+  <tr><td><code>apparentSun</code></td><td>Dirección del sol usada por el radial; refractada si la cámara está sumergida.</td></tr>
+  <tr><td><code>lightDotView</code></td><td>Producto punto entre el eje frontal de la cámara y <code>apparentSun</code>.</td></tr>
+  <tr><td><code>sunViewport</code></td><td>Posición del sol en pantalla, de 0 a 1 (puede salir de ese rango).</td></tr>
+</table>
+
+<h2>A.3 Variables uniformes del shader</h2>
+<table>
+  <tr><th>Uniforme</th><th>Tipo</th><th>Origen</th><th>Significado</th></tr>
+  <tr><td><code>_MainTex</code></td><td>sampler2D</td><td>Blit</td><td>Textura de entrada del pase: la imagen de la cámara (pases 0, 1, 2) o la de brillo (pase 3).</td></tr>
+  <tr><td><code>_MainTex_TexelSize</code></td><td>float4</td><td>Unity</td><td>(1/ancho, 1/alto, ancho, alto). Si <i>y</i> es negativo, la imagen llega invertida.</td></tr>
+  <tr><td><code>_CameraDepthTexture</code></td><td>textura</td><td>Unity</td><td>Profundidad de la escena por píxel.</td></tr>
+  <tr><td><code>_CausticsTex</code></td><td>sampler2D</td><td>WaterSimControl</td><td>Intensidad de la cáustica (canal R).</td></tr>
+  <tr><td><code>_WaterBounds</code></td><td>float4</td><td>WaterSimControl</td><td>(centro x, centro z, tamaño del plano, altura de la superficie).</td></tr>
+  <tr><td><code>_CamPos</code></td><td>float4</td><td>script</td><td>Posición de la cámara en el mundo.</td></tr>
+  <tr><td><code>_CamRight</code>, <code>_CamUp</code></td><td>float4</td><td>script</td><td>Ejes derecho y superior de la cámara multiplicados por tan(fov/2).</td></tr>
+  <tr><td><code>_CamForward</code></td><td>float4</td><td>script</td><td>Eje frontal de la cámara (longitud 1).</td></tr>
+  <tr><td><code>_BoxMin</code>, <code>_BoxMax</code></td><td>float4</td><td>script</td><td>Caja del agua. <code>_BoxMax.y</code> es la superficie; <code>_BoxMin.y</code>, el fondo.</td></tr>
+  <tr><td><code>_SunDir</code></td><td>float4</td><td>script</td><td>Dirección hacia el sol.</td></tr>
+  <tr><td><code>_SunColor</code></td><td>float4</td><td>script</td><td>Color e intensidad del sol, <i>E</i><sub>sol</sub>.</td></tr>
+  <tr><td><code>_RayColor</code></td><td>float4</td><td>script</td><td>Tinte de los rayos.</td></tr>
+  <tr><td><code>_Density</code>, <code>_Steps</code>, <code>_Extinction</code>, <code>_Anisotropy</code></td><td>float / float4</td><td>script</td><td>Copias de <code>density</code>, <code>steps</code>, <code>extinction</code>, <code>anisotropy</code>.</td></tr>
+  <tr><td><code>_GodRayTex</code>, <code>_GodRayTex_TexelSize</code></td><td>sampler2D / float4</td><td>script</td><td>Textura de rayos que lee el pase 1 y el tamaño de su texel.</td></tr>
+  <tr><td><code>_LightScreenPos</code></td><td>float4</td><td>script</td><td>Posición del sol en pantalla (xy).</td></tr>
+  <tr><td><code>_LightDotView</code></td><td>float</td><td>script</td><td>Alineación entre la cámara y el sol.</td></tr>
+  <tr><td><code>_RadialSamples</code>, <code>_RadialDensity</code>, <code>_RadialWeight</code>, <code>_RadialDecay</code>, <code>_RadialExposure</code>, <code>_BrightThreshold</code></td><td>float</td><td>script</td><td class="wrap">Copias de los campos del efecto radial.</td></tr>
+  <tr><td><code>MAX_STEPS</code> = 64, <code>MAX_RADIAL_SAMPLES</code> = 128</td><td>#define</td><td>shader</td><td class="wrap">Límites duros de los bucles para no bloquear la GPU si llega un valor erróneo.</td></tr>
+  <tr><td><code>IOR_WATER</code> = 1.333</td><td>#define</td><td>shader</td><td>Índice de refracción del agua.</td></tr>
+</table>
+
+<h2>A.4 Variables locales del pase 0 (volumétrico)</h2>
+<table>
+  <tr><th>Variable</th><th>Tipo</th><th>Cálculo</th><th>Significado</th></tr>
+  <tr><td><code>i.uv</code></td><td>float2</td><td>entrada</td><td>Posición del píxel en pantalla, de (0, 0) a (1, 1).</td></tr>
+  <tr><td><code>i.pos</code></td><td>float4</td><td>entrada</td><td>Posición del píxel en píxeles; <code>i.pos.xy</code> alimenta el ruido.</td></tr>
+  <tr><td><code>ndc</code></td><td>float2</td><td><code>i.uv * 2 - 1</code></td><td>Coordenada normalizada, de -1 a 1, con 0 en el centro.</td></tr>
+  <tr><td><code>ray</code></td><td>float3</td><td><code>F + ndc.x·R + ndc.y·U</code></td><td>Punto visto a profundidad 1, relativo a la cámara (sin normalizar).</td></tr>
+  <tr><td><code>eyeDepth</code></td><td>float</td><td><code>LinearEyeDepth(...)</code></td><td>Profundidad de la escena en metros, a lo largo del eje frontal.</td></tr>
+  <tr><td><code>rayLen</code></td><td>float</td><td><code>length(ray)</code></td><td>Factor que convierte profundidad en distancia a lo largo del rayo.</td></tr>
+  <tr><td><code>sceneDist</code></td><td>float</td><td><code>eyeDepth * rayLen</code></td><td>Distancia hasta lo que ve el píxel (punto F).</td></tr>
+  <tr><td><code>ro</code></td><td>float3</td><td><code>_CamPos</code></td><td>Origen del rayo (<i>ray origin</i>).</td></tr>
+  <tr><td><code>rd</code></td><td>float3</td><td><code>ray / rayLen</code></td><td>Dirección unitaria del rayo (<i>ray direction</i>).</td></tr>
+  <tr><td><code>hit</code></td><td>float2</td><td><code>IntersectBox</code></td><td>Distancias de entrada (x) y salida (y) de la caja.</td></tr>
+  <tr><td><code>tStart</code>, <code>tEnd</code></td><td>float</td><td>max / min</td><td>Tramo de la línea que está dentro del agua.</td></tr>
+  <tr><td><code>toSun</code></td><td>float3</td><td><code>normalize(_SunDir)</code></td><td>Dirección unitaria hacia el sol.</td></tr>
+  <tr><td><code>sunInWater</code></td><td>float3</td><td><code>refract(...)</code></td><td>Dirección de la luz dentro del agua (componente y negativa).</td></tr>
+  <tr><td><code>sunDown</code></td><td>float</td><td><code>max(-sunInWater.y, 0.05)</code></td><td>Descenso vertical por metro recorrido. El mínimo evita dividir por casi cero con el sol rasante.</td></tr>
+  <tr><td><code>surfaceY</code>, <code>floorY</code></td><td>float</td><td><code>_BoxMax.y</code>, <code>_BoxMin.y</code></td><td>Alturas de la superficie y del fondo.</td></tr>
+  <tr><td><code>phase</code></td><td>float</td><td><code>PhaseHG(...)</code></td><td>Función de fase <i>P</i>(<i>θ</i>).</td></tr>
+  <tr><td><code>steps</code></td><td>int</td><td><code>clamp(_Steps, 1, 64)</code></td><td>Número de muestras efectivo.</td></tr>
+  <tr><td><code>stepLen</code></td><td>float</td><td><code>(tEnd - tStart) / steps</code></td><td>Largo de cada paso, Δ<i>t</i>.</td></tr>
+  <tr><td><code>jitter</code></td><td>float</td><td><code>InterleavedGradientNoise</code></td><td>Desplazamiento de las muestras, de 0 a 1, fijo por píxel.</td></tr>
+  <tr><td><code>s</code></td><td>int</td><td>bucle</td><td>Índice del paso.</td></tr>
+  <tr><td><code>t</code></td><td>float</td><td><code>tStart + (s + jitter)·stepLen</code></td><td>Distancia desde la cámara de la muestra actual.</td></tr>
+  <tr><td><code>p</code></td><td>float3</td><td><code>ro + rd * t</code></td><td>Punto del agua que se evalúa.</td></tr>
+  <tr><td><code>floorHit</code></td><td>float3</td><td><code>p + sunInWater·(p.y - floorY)/sunDown</code></td><td>Punto del fondo donde termina la luz que pasa por <code>p</code>.</td></tr>
+  <tr><td><code>caustic</code></td><td>float</td><td><code>SampleCaustics</code></td><td>Factor de cáustica <i>C</i>(<i>p</i>).</td></tr>
+  <tr><td><code>lightPath</code></td><td>float</td><td><code>(surfaceY - p.y)/sunDown</code></td><td>Distancia recorrida por la luz desde la superficie hasta <code>p</code>.</td></tr>
+  <tr><td><code>viewPath</code></td><td>float</td><td><code>t - tStart</code></td><td>Distancia en agua desde <code>p</code> hasta la cámara o hasta la superficie.</td></tr>
+  <tr><td><code>transmittance</code></td><td>float3</td><td><code>exp(-σ·(lightPath + viewPath))</code></td><td>Fracción de luz que sobrevive, por canal.</td></tr>
+  <tr><td><code>sum</code></td><td>float3</td><td>acumulado</td><td>Suma de <code>caustic · transmittance</code>.</td></tr>
+  <tr><td><code>col</code></td><td>float3</td><td>producto final</td><td>Color de los rayos del píxel, ecuación (1) del informe.</td></tr>
+</table>
+
+<h2>A.5 Variables locales de los pases 1, 2 y 3</h2>
+<table>
+  <tr><th>Variable</th><th>Pase</th><th>Significado</th></tr>
+  <tr><td><code>scene</code></td><td>1</td><td>Color original de la imagen en el píxel.</td></tr>
+  <tr><td><code>uv</code></td><td>1, 2</td><td>Copia de <code>i.uv</code>, invertida en <i>y</i> si la plataforma entrega la imagen volteada.</td></tr>
+  <tr><td><code>o</code></td><td>1</td><td>Tamaño de un texel de la textura de rayos.</td></tr>
+  <tr><td><code>rays</code></td><td>1</td><td>Rayos suavizados con el filtro de cinco lecturas.</td></tr>
+  <tr><td><code>c</code></td><td>2</td><td>Color del píxel de la imagen.</td></tr>
+  <tr><td><code>lum</code></td><td>2, 3</td><td>Luminancia: <code>0.3·R + 0.59·G + 0.11·B</code>.</td></tr>
+  <tr><td><code>mask</code></td><td>2</td><td>Cuánto del píxel se conserva (0 a 1) según el umbral.</td></tr>
+  <tr><td><code>samples</code></td><td>3</td><td>Número de muestras efectivo, limitado a 128.</td></tr>
+  <tr><td><code>delta</code></td><td>3</td><td>Paso en pantalla hacia el sol.</td></tr>
+  <tr><td><code>uv</code></td><td>3</td><td>Posición de la muestra actual; empieza en el píxel, corrida por el ruido.</td></tr>
+  <tr><td><code>decay</code></td><td>3</td><td>Peso acumulado; se multiplica por <code>_RadialDecay</code> en cada paso.</td></tr>
+  <tr><td><code>sum</code></td><td>3</td><td>Suma de las muestras de brillo.</td></tr>
+</table>
+
+<!-- ================================================================ ANEXO B -->
+<h1 class="break">Anexo B. Diccionario de operaciones</h1>
+
+<h2>B.1 Funciones de HLSL</h2>
+<table>
+  <tr><th>Operación</th><th>Qué hace</th><th>Uso en el proyecto</th></tr>
+  <tr><td><code>dot(a, b)</code></td><td class="wrap">Producto punto: a.x·b.x + a.y·b.y + a.z·b.z. Con vectores unitarios es el coseno del ángulo entre ellos: 1 si apuntan igual, 0 si son perpendiculares, -1 si son opuestos.</td><td class="wrap">Ángulo de la fase (<code>dot(sunInWater, -rd)</code>), luminancia con pesos, ruido.</td></tr>
+  <tr><td><code>length(v)</code></td><td>Longitud del vector: raíz de <code>dot(v, v)</code>.</td><td><code>rayLen</code>.</td></tr>
+  <tr><td><code>normalize(v)</code></td><td>Vector con la misma dirección y longitud 1: <code>v / length(v)</code>.</td><td><code>toSun</code>.</td></tr>
+  <tr><td><code>refract(i, n, η)</code></td><td class="wrap">Ley de Snell. <code>i</code>: dirección de entrada (unitaria), <code>n</code>: normal (unitaria), <code>η</code> = n<sub>1</sub>/n<sub>2</sub>. Devuelve la dirección refractada; si hay reflexión total, devuelve cero.</td><td class="wrap"><code>refract(-toSun, (0,1,0), 1/1.333)</code>.</td></tr>
+  <tr><td><code>exp(x)</code></td><td>e<sup>x</sup>, por componente.</td><td>Beer-Lambert.</td></tr>
+  <tr><td><code>sqrt(x)</code></td><td>Raíz cuadrada.</td><td>Denominador de Henyey-Greenstein (<code>denom·sqrt(denom)</code> = denom<sup>3/2</sup>).</td></tr>
+  <tr><td><code>min</code>, <code>max</code></td><td>Mínimo y máximo, por componente.</td><td><code>tStart</code>, <code>tEnd</code>, <code>sunDown</code>, <code>IntersectBox</code>.</td></tr>
+  <tr><td><code>clamp(x, a, b)</code></td><td>Limita <i>x</i> al intervalo [a, b].</td><td>Número de pasos y de muestras.</td></tr>
+  <tr><td><code>saturate(x)</code></td><td>Equivale a <code>clamp(x, 0, 1)</code>.</td><td><code>mask</code>.</td></tr>
+  <tr><td><code>frac(x)</code></td><td>Parte fraccionaria: <i>x</i> - floor(<i>x</i>).</td><td>Ruido de gradiente intercalado.</td></tr>
+  <tr><td><code>any(b)</code></td><td>Verdadero si alguna componente del vector booleano es verdadera.</td><td>Verificar que la UV esté fuera de [0, 1].</td></tr>
+  <tr><td><code>tex2D(s, uv)</code></td><td class="wrap">Lee una textura con filtrado; elige el nivel de <i>mipmap</i> usando derivadas de pantalla.</td><td>Pases 1 y 2.</td></tr>
+  <tr><td><code>tex2Dlod(s, float4(uv, 0, lod))</code></td><td class="wrap">Lee una textura en un nivel de <i>mipmap</i> explícito; no necesita derivadas.</td><td>Dentro de los bucles (cáusticas y radial).</td></tr>
+  <tr><td><code>(int)x</code></td><td>Conversión a entero (trunca).</td><td>Pasos y muestras.</td></tr>
+  <tr><td><code>[loop]</code></td><td>Indica al compilador que no desenrolle el bucle.</td><td>Bucles con número de iteraciones variable.</td></tr>
+  <tr><td><code>SV_Target</code></td><td>Semántica: el valor devuelto es el color que se escribe en la textura de salida.</td><td>Todos los pases.</td></tr>
+  <tr><td>Swizzle (<code>.xz</code>, <code>.rgb</code>)</td><td>Selección o reordenamiento de componentes.</td><td><code>floorHit.xz</code>, <code>_Extinction.rgb</code>.</td></tr>
+</table>
+
+<h2>B.2 Macros y funciones de Unity (shader)</h2>
+<table>
+  <tr><th>Operación</th><th>Qué hace</th></tr>
+  <tr><td><code>vert_img</code>, <code>v2f_img</code></td><td class="wrap">Vertex shader y estructura de <code>UnityCG.cginc</code> para pases de pantalla completa: dibujan un rectángulo que cubre la pantalla y entregan <code>uv</code> (0 a 1) y <code>pos</code> (píxeles).</td></tr>
+  <tr><td><code>UNITY_DECLARE_DEPTH_TEXTURE</code></td><td>Declara la textura de profundidad con el tipo correcto para la plataforma.</td></tr>
+  <tr><td><code>SAMPLE_DEPTH_TEXTURE(tex, uv)</code></td><td class="wrap">Lee la profundidad cruda: valor de 0 a 1, no lineal, invertido en Direct3D (1 cerca, 0 lejos).</td></tr>
+  <tr><td><code>LinearEyeDepth(z)</code></td><td class="wrap">Convierte la profundidad cruda a metros a lo largo del eje frontal, usando <code>_ZBufferParams</code> (derivado de los planos cercano y lejano).</td></tr>
+  <tr><td><code>UNITY_UV_STARTS_AT_TOP</code></td><td class="wrap">Vale 1 en plataformas como Direct3D, donde la coordenada <i>v</i> empieza arriba. Junto con <code>_MainTex_TexelSize.y &lt; 0</code> indica que la imagen llegó volteada.</td></tr>
+  <tr><td><code>UNITY_PI</code></td><td>Constante π.</td></tr>
+</table>
+
+<h2>B.3 Funciones propias del shader</h2>
+<table>
+  <tr><th>Función</th><th>Explicación</th></tr>
+  <tr><td><code>IntersectBox(ro, rd, bmin, bmax)</code></td><td class="wrap"><b>Método de los planos paralelos (<i>slab method</i>).</b> La caja es la intersección de tres franjas: entre dos planos x, dos planos y y dos planos z. Para cada eje se calcula en qué <i>t</i> la línea cruza los dos planos: <code>(bmin - ro) / rd</code> y <code>(bmax - ro) / rd</code>. <code>min</code> da la entrada a esa franja y <code>max</code> la salida. La línea está dentro de la caja solo cuando está dentro de las tres franjas: la entrada real es la mayor de las tres entradas y la salida real es la menor de las tres salidas. Si la salida es menor que la entrada, la línea no toca la caja.</td></tr>
+  <tr><td><code>InterleavedGradientNoise(pixel)</code></td><td class="wrap">Ruido de Jimenez (2014): <code>frac(52.98 · frac(dot(pixel, (0.0671, 0.0058))))</code>. Produce un valor entre 0 y 1 que depende solo de la posición del píxel. Las constantes hacen que píxeles vecinos reciban valores muy distintos y bien repartidos.</td></tr>
+  <tr><td><code>PhaseHG(cosθ, g)</code></td><td class="wrap">Henyey-Greenstein: (1 - g²) / (4π (1 + g² - 2g cosθ)<sup>3/2</sup>).</td></tr>
+  <tr><td><code>SampleCaustics(worldXZ)</code></td><td class="wrap">Convierte una posición del mundo a la UV de la textura de cáusticas, con la misma fórmula que <code>UnderwaterReceiver</code>: <code>(xz - centro + tamaño/2) / tamaño</code>. Devuelve 0 fuera del plano.</td></tr>
+</table>
+
+<h2>B.4 Operaciones de Unity en C#</h2>
+<table>
+  <tr><th>Operación</th><th>Qué hace</th></tr>
+  <tr><td><code>OnRenderImage(source, destination)</code></td><td class="wrap">Se llama después de que la cámara renderiza. <code>source</code> es la imagen; lo que se escriba en <code>destination</code> es lo que se muestra.</td></tr>
+  <tr><td><code>Graphics.Blit(src, dst, mat, pass)</code></td><td class="wrap">Dibuja un rectángulo de pantalla completa en <code>dst</code> con el pase indicado del material, y asigna <code>src</code> a <code>_MainTex</code>.</td></tr>
+  <tr><td><code>RenderTexture.GetTemporary</code> / <code>ReleaseTemporary</code></td><td>Pide y devuelve texturas a un grupo reutilizable, sin crear memoria nueva cada fotograma.</td></tr>
+  <tr><td><code>material.SetVector / SetFloat / SetColor / SetTexture</code></td><td>Asignan valores a las uniformes del shader. <code>SetVector</code> no convierte colores a espacio lineal; por eso el script lo hace con <code>Color.linear</code>.</td></tr>
+  <tr><td><code>cam.depthTextureMode |= DepthTextureMode.Depth</code></td><td>Pide a Unity que genere <code>_CameraDepthTexture</code>.</td></tr>
+  <tr><td><code>Mathf.Tan(cam.fieldOfView · 0.5 · Deg2Rad)</code></td><td class="wrap">Medio alto de la pantalla a profundidad 1. <code>fieldOfView</code> es el ángulo vertical en grados; <code>Deg2Rad</code> lo pasa a radianes.</td></tr>
+  <tr><td><code>cam.WorldToViewportPoint(p)</code></td><td>Aplica vista y proyección y devuelve x, y entre 0 y 1 (z es la distancia).</td></tr>
+  <tr><td><code>Vector3.Dot</code></td><td>Producto punto en C#.</td></tr>
+  <tr><td><code>Refract(i, n, eta)</code> (propia)</td><td>Réplica en C# de <code>refract</code>: <code>k = 1 - η²(1 - cos²)</code>; si <i>k</i> &lt; 0 hay reflexión total.</td></tr>
+  <tr><td><code>Keyboard.current[key].wasPressedThisFrame</code></td><td>Verdadero solo en el fotograma en que la tecla se presiona (<i>Input System</i>).</td></tr>
+  <tr><td><code>QualitySettings.activeColorSpace</code></td><td>Indica si el proyecto trabaja en espacio Gamma o Lineal.</td></tr>
+</table>
+
+<h2>B.5 Operaciones matemáticas de cada fórmula</h2>
+<table>
+  <tr><th>Expresión</th><th>Lectura</th></tr>
+  <tr><td><code>i.uv * 2.0 - 1.0</code></td><td>Cambio de intervalo: 0 pasa a -1, 0.5 a 0 y 1 a 1.</td></tr>
+  <tr><td><code>ro + rd * t</code></td><td>Ecuación paramétrica de la recta: desde el origen, avanzar <i>t</i> metros en la dirección <code>rd</code>.</td></tr>
+  <tr><td><code>(p.y - floorY) / sunDown</code></td><td class="wrap">Altura de <code>p</code> sobre el fondo dividida entre lo que baja la luz por metro: cuántos metros debe recorrer la luz para llegar al fondo.</td></tr>
+  <tr><td><code>(surfaceY - p.y) / sunDown</code></td><td>Lo mismo hacia arriba: metros que recorrió la luz desde la superficie hasta <code>p</code>.</td></tr>
+  <tr><td><code>sum * stepLen</code></td><td class="wrap">Suma de Riemann: aproximar el área bajo la curva (la integral) sumando rectángulos de base <code>stepLen</code>.</td></tr>
+  <tr><td><code>(i.uv - _LightScreenPos) * (density / samples)</code></td><td>Vector del sol al píxel, dividido en <i>samples</i> partes y escalado por la densidad.</td></tr>
+  <tr><td><code>decay *= _RadialDecay</code></td><td>Serie geométrica: los pesos son 1, d, d², d³…</td></tr>
+  <tr><td><code>0.4 + 4 × 0.15 = 1</code></td><td>Los pesos del filtro suman 1: el filtro conserva el brillo total.</td></tr>
+</table>
+
+<!-- ================================================================ ANEXO C -->
+<h1 class="break">Anexo C. Recorrido numérico de un píxel</h1>
+<p>Este ejemplo sirve para responder "¿qué número sale en cada línea?". Se usan valores simples y solo 4 pasos para que quepan en una tabla; en la ejecución real son 32.</p>
+
+<h2>C.1 Versión volumétrica</h2>
+<p><b>Escena.</b> Plano de agua de 10 m centrado en el origen, superficie en <i>y</i> = 0 y fondo en <i>y</i> = -2 (<code>_WaterBounds</code> = (0, 0, 10, 0)). Cámara sumergida en (0, -0.5, 0), mirando hacia adelante y hacia abajo. Se toma el píxel del centro de la pantalla. Sol a 30° sobre el horizonte, delante de la cámara.</p>
+<table>
+  <tr><th>Paso</th><th>Cálculo</th><th>Resultado</th></tr>
+  <tr><td>1</td><td><code>ndc = (0.5, 0.5)·2 - 1</code></td><td>(0, 0): centro de la pantalla</td></tr>
+  <tr><td>2</td><td><code>ray = _CamForward</code></td><td>(0, -0.6, 0.8), longitud 1</td></tr>
+  <tr><td>3</td><td>Profundidad hasta el fondo: bajar 1.5 m a 0.6 m por metro</td><td><code>eyeDepth</code> = 2.5; <code>sceneDist</code> = 2.5 · 1 = 2.5</td></tr>
+  <tr><td>4</td><td><code>IntersectBox</code>: la cámara está dentro</td><td><code>hit.x</code> &lt; 0, así que <code>tStart</code> = 0; <code>tEnd</code> = min(2.5, 2.5) = 2.5</td></tr>
+  <tr><td>5</td><td><code>toSun</code> = (0, 0.5, 0.866); <code>refract</code></td><td><code>sunInWater</code> = (0, -0.760, -0.650); <code>sunDown</code> = 0.760 (40.5° de la vertical)</td></tr>
+  <tr><td>6</td><td><code>dot((0, -0.760, -0.650), (0, 0.6, -0.8))</code> = -0.456 + 0.520</td><td>cos <i>θ</i> = 0.064; <code>phase</code> = 0.035 (luz casi perpendicular a la vista)</td></tr>
+  <tr><td>7</td><td><code>stepLen</code> = (2.5 - 0) / 4; se supone <code>jitter</code> = 0.5</td><td><code>stepLen</code> = 0.625</td></tr>
+</table>
+<p><b>Bucle.</b> Se suponen valores de cáustica leídos de la textura: 1.4, 0.6, 1.0 y 2.1. <code>σ</code> = (0.45, 0.07, 0.04).</p>
+<table>
+  <tr><th>s</th><th>t</th><th>p (y, z)</th><th>floorHit z</th><th>UV</th><th>lightPath</th><th>viewPath</th><th>T (R, G, B)</th><th>C</th><th>C · T</th></tr>
+  <tr><td>0</td><td>0.313</td><td>(-0.688, 0.250)</td><td>-0.872</td><td>(0.50, 0.41)</td><td>0.904</td><td>0.313</td><td>(0.578, 0.918, 0.952)</td><td>1.4</td><td>(0.810, 1.286, 1.333)</td></tr>
+  <tr><td>1</td><td>0.938</td><td>(-1.063, 0.750)</td><td>-0.051</td><td>(0.50, 0.49)</td><td>1.398</td><td>0.938</td><td>(0.350, 0.849, 0.911)</td><td>0.6</td><td>(0.210, 0.510, 0.546)</td></tr>
+  <tr><td>2</td><td>1.563</td><td>(-1.438, 1.250)</td><td>0.769</td><td>(0.50, 0.58)</td><td>1.891</td><td>1.563</td><td>(0.211, 0.785, 0.871)</td><td>1.0</td><td>(0.211, 0.785, 0.871)</td></tr>
+  <tr><td>3</td><td>2.188</td><td>(-1.813, 1.750)</td><td>1.590</td><td>(0.50, 0.66)</td><td>2.384</td><td>2.188</td><td>(0.128, 0.726, 0.833)</td><td>2.1</td><td>(0.268, 1.525, 1.749)</td></tr>
+</table>
+<p><b>Lectura de la tabla.</b> A medida que <i>t</i> crece, <code>p</code> baja y avanza. Cada <code>p</code> proyecta su luz a un punto distinto del fondo (<code>floorHit</code> z va de -0.87 a 1.59): es la idea de la diapositiva 7. La transmitancia del rojo cae de 0.58 a 0.13, mientras el azul apenas baja; por eso la luz se vuelve azulada con la distancia.</p>
+<div class="eq"><code>sum</code> = (1.499, 4.105, 4.500)</div>
+<div class="eq"><code>col</code> = <code>sum</code> · 0.625 · 0.3 (<code>_Density</code>) · 0.035 (<code>phase</code>) · <code>_RayColor</code> · <code>_SunColor</code> = (0.010, 0.027, 0.030) · color</div>
+<p>El valor es pequeño porque la cámara mira casi perpendicular a la luz (fase 0.035). Mirando hacia el sol la fase sube hasta 0.8, unas 23 veces más.</p>
+
+<h2>C.2 Versión radial</h2>
+<p>Píxel en <code>i.uv</code> = (0.8, 0.2); sol en pantalla en (0.5, 0.7); 4 muestras; densidad 1.25; sin ruido para simplificar.</p>
+<table>
+  <tr><th>Paso</th><th>Cálculo</th><th>Resultado</th></tr>
+  <tr><td><code>delta</code></td><td>(0.8 - 0.5, 0.2 - 0.7) · 1.25 / 4</td><td>(0.094, -0.156)</td></tr>
+  <tr><td>s = 0</td><td><code>uv -= delta</code>; peso 1 · 6</td><td>uv = (0.706, 0.356)</td></tr>
+  <tr><td>s = 1</td><td>peso 0.97 · 6</td><td>uv = (0.613, 0.513)</td></tr>
+  <tr><td>s = 2</td><td>peso 0.941 · 6</td><td>uv = (0.519, 0.669), muy cerca del sol</td></tr>
+  <tr><td>s = 3</td><td>peso 0.913 · 6</td><td>uv = (0.425, 0.825): pasó el sol porque la densidad es mayor que 1</td></tr>
+</table>
+<p>Si la textura de brillo vale 1 en las muestras 2 y 3 (cerca del sol) y 0 en las otras, <code>sum</code> = 6 · (0.941 + 0.913) = 11.12. Con exposición 0.5 y <code>lightDotView</code> = 0.9: 11.12 · 0.5 / 4 · 0.9 = <b>1.25</b> de luminancia, que se multiplica por <code>_RayColor</code>.</p>
+
+<!-- ================================================================ ANEXO D -->
+<h1 class="break">Anexo D. Preguntas frecuentes</h1>
+<dl class="qa">
+  <dt>¿Por qué se suman los rayos a la imagen en lugar de mezclarlos?</dt>
+  <dd>Porque representan luz adicional que se dispersa hacia la cámara. La luz se acumula; no reemplaza a lo que hay detrás.</dd>
+
+  <dt>¿Por qué <code>tex2Dlod</code> dentro de los bucles?</dt>
+  <dd><code>tex2D</code> elige el nivel de <i>mipmap</i> con las derivadas <code>ddx</code> y <code>ddy</code>, que comparan el valor entre píxeles vecinos de un bloque de 2×2. Dentro de un bucle con iteraciones variables, los vecinos pueden estar en pasos distintos y la derivada no es fiable. <code>tex2Dlod</code> recibe el nivel de forma explícita.</dd>
+
+  <dt>¿Qué pasa si la cámara está fuera del agua?</dt>
+  <dd><code>hit.x</code> es positivo y la integración empieza donde la línea entra a la caja, en la superficie. El código funciona, aunque la superficie real con ondas no se considera.</dd>
+
+  <dt>¿Por qué <code>sunDown</code> tiene un mínimo de 0.05?</dt>
+  <dd>Con el sol casi en el horizonte, la componente vertical de la luz refractada sería muy pequeña y las divisiones entre <code>sunDown</code> producirían números enormes. El mínimo acota ese caso. En la práctica, por la refracción, la luz dentro del agua nunca forma más de 48.6° con la vertical, así que <code>sunDown</code> es al menos 0.66 con el sol sobre el horizonte.</dd>
+
+  <dt>¿Por qué se limita el número de pasos con un <code>#define</code>?</dt>
+  <dd>El rango del inspector no protege el valor que llega al shader. Un bucle sin límite puede bloquear la GPU y provocar la pérdida del dispositivo, sobre todo en WebGL y móviles.</dd>
+
+  <dt>¿Por qué la textura de profundidad mide hacia adelante y no a lo largo del rayo?</dt>
+  <dd>Porque la proyección divide por la coordenada <i>z</i> de la cámara, no por la distancia euclidiana. Todos los puntos de un plano perpendicular al eje frontal tienen la misma profundidad.</dd>
+
+  <dt>¿Qué representa físicamente <code>_Density</code>?</dt>
+  <dd>El coeficiente de dispersión: qué fracción de la luz se desvía por metro. En el modelo físico completo también contribuiría a la atenuación; aquí se separa de <code>_Extinction</code> para poder ajustar el brillo sin cambiar el color del agua.</dd>
+
+  <dt>¿Por qué la radial no funciona con el sol detrás?</dt>
+  <dd>Porque el sol se proyecta detrás de la cámara y su posición en pantalla queda invertida: los rayos saldrían de un punto equivocado. Se evita con <code>lightDotView &lt;= 0</code>.</dd>
+
+  <dt>¿Se puede usar la versión volumétrica sin la textura de cáusticas?</dt>
+  <dd>Sí, reemplazando <code>caustic</code> por 1. Se obtendría una neblina iluminada con color y fase correctos, pero sin columnas, porque la variación entre columnas viene de las cáusticas.</dd>
+
+  <dt>¿Cuál es el costo aproximado?</dt>
+  <dd>Volumétrico a media resolución en 1920×1080: unos 518 000 píxeles × 32 pasos ≈ 16.6 millones de muestras, más una lectura de textura por muestra, solo en los píxeles que miran agua. Radial: el mismo número de píxeles × 64 lecturas ≈ 33 millones de lecturas simples. No se midieron tiempos en hardware.</dd>
+</dl>
+
+</body>
+</html>
